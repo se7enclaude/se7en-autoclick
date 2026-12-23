@@ -20,6 +20,19 @@ public partial class App : Application
             return;
         }
 
+#if DEBUG
+        // Captures de vérification de l'interface (build Debug seulement) : --snapshot <dossier> [largeur hauteur]
+        int snap = Array.IndexOf(e.Args, "--snapshot");
+        if (snap >= 0 && snap + 1 < e.Args.Length)
+        {
+            base.OnStartup(e);
+            var w = new MainWindow(startMinimized: true);
+            MainWindow = w;
+            double sw = e.Args.Length > snap + 3 ? double.Parse(e.Args[snap + 2]) : 1220, sh = e.Args.Length > snap + 3 ? double.Parse(e.Args[snap + 3]) : 820;
+            _ = w.RunSnapshots(e.Args[snap + 1], sw, sh);
+            return;
+        }
+#endif
         // Une seule instance : si l'app tourne déjà, on la ramène au premier plan.
         _mutex = new Mutex(true, InstanceName, out bool first);
         _showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, InstanceName + ".Show");

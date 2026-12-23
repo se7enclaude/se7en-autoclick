@@ -36,19 +36,19 @@ public sealed class LaunchSplash : Window
         var card = new Border
         {
             CornerRadius = new CornerRadius(26),
-            Background = new RadialGradientBrush(Color.FromRgb(0x14, 0x24, 0x1B), Color.FromRgb(0x07, 0x0B, 0x09)) { RadiusX = .8, RadiusY = .9 },
+            Background = new RadialGradientBrush(Color.FromRgb(0x15, 0x1C, 0x1A), Color.FromRgb(0x07, 0x08, 0x0B)) { RadiusX = .85, RadiusY = .95, Center = new Point(.5, .75), GradientOrigin = new Point(.5, .75) },
             BorderBrush = new SolidColorBrush(Color.FromArgb(0x40, 0x3D, 0xFF, 0x8C)),
             BorderThickness = new Thickness(1),
             Child = _stage,
         };
         Content = card;
         var font = TryFont("FontDisplay") ?? new FontFamily("Segoe UI Black");
-        var mono = TryFont("FontMono") ?? new FontFamily("Consolas");
+        var mono = TryFont("FontHeavy") ?? new FontFamily("Segoe UI");
 
         // grille de points (la zone de clic)
         for (double x = 20; x < W; x += 28)
             for (double y = 20; y < H; y += 28)
-                Add(new Ellipse { Width = 2, Height = 2, Fill = new SolidColorBrush(Color.FromArgb(0x22, 0x3D, 0xFF, 0x8C)) }, x, y);
+                Add(new Ellipse { Width = 2, Height = 2, Fill = new SolidColorBrush(Color.FromArgb(0x16, 0xFF, 0xFF, 0xFF)) }, x, y);
 
         string[] letters = ["S", "E", "7", "E", "N"];
         double lw = 74, x0 = (W - lw * letters.Length) / 2, ly = 92;
@@ -61,7 +61,7 @@ public sealed class LaunchSplash : Window
             double cx = x0 + lw * i + lw / 2, cy = ly + 52;
             var tb = new TextBlock
             {
-                Text = letters[i], FontFamily = font, FontSize = 74, FontWeight = FontWeights.Bold,
+                Text = letters[i], FontFamily = font, FontSize = 80,
                 Foreground = letters[i] == "7" ? new SolidColorBrush(Accent) : Brushes.White,
                 Width = lw, TextAlignment = TextAlignment.Center, Opacity = 0,
                 RenderTransformOrigin = new Point(.5, .5), RenderTransform = new ScaleTransform(.2, .2),
@@ -84,7 +84,7 @@ public sealed class LaunchSplash : Window
         }
 
         // AUTOCLICK + rafale de clics, compteur de CPS
-        var name = new TextBlock { Text = "A U T O C L I C K", FontFamily = font, FontSize = 18, Foreground = new SolidColorBrush(Accent), Opacity = 0, Width = W, TextAlignment = TextAlignment.Center };
+        var name = new TextBlock { Text = "A U T O C L I C K", FontFamily = font, FontSize = 20, Foreground = new SolidColorBrush(Accent), Opacity = 0, Width = W, TextAlignment = TextAlignment.Center };
         Add(name, 0, 196);
         Animate(name, OpacityProperty, 0, 1, t, TimeSpan.FromMilliseconds(250));
         _cps = new TextBlock { Text = "0 CPS", FontFamily = mono, FontSize = 13, Foreground = new SolidColorBrush(Color.FromArgb(0xB0, 0xFF, 0xFF, 0xFF)), Width = W, TextAlignment = TextAlignment.Center, Opacity = 0 };
@@ -180,7 +180,7 @@ public sealed class LaunchSplash : Window
         {
             Data = Geometry.Parse("M0,0 L0,22 L6,16.5 L10,26 L14,24.4 L10,15 L17.5,15 Z"),
             Fill = Brushes.White,
-            Stroke = new SolidColorBrush(Color.FromRgb(0x07, 0x0B, 0x09)),
+            Stroke = new SolidColorBrush(Color.FromRgb(0x07, 0x08, 0x0B)),
             StrokeThickness = 1.4,
             RenderTransformOrigin = new Point(0, 0),
             RenderTransform = new ScaleTransform(1, 1),

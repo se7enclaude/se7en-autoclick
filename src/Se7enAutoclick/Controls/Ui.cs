@@ -22,6 +22,30 @@ public static class Ui
     public static string GetSubtitle(DependencyObject o) => (string)o.GetValue(SubtitleProperty);
     public static void SetSubtitle(DependencyObject o, string v) => o.SetValue(SubtitleProperty, v);
 
+    /// <summary>Rayon des coins d'un bouton « touche » (14 par défaut, 11 pour les petits).</summary>
+    public static readonly DependencyProperty RadiusProperty =
+        DependencyProperty.RegisterAttached("Radius", typeof(CornerRadius), typeof(Ui), new PropertyMetadata(new CornerRadius(14)));
+    public static CornerRadius GetRadius(DependencyObject o) => (CornerRadius)o.GetValue(RadiusProperty);
+    public static void SetRadius(DependencyObject o, CornerRadius v) => o.SetValue(RadiusProperty, v);
+
+    /// <summary>Couleur du rebord sous une touche (l'épaisseur qui s'enfonce au clic).</summary>
+    public static readonly DependencyProperty LedgeProperty =
+        DependencyProperty.RegisterAttached("Ledge", typeof(Brush), typeof(Ui), new PropertyMetadata(null));
+    public static Brush? GetLedge(DependencyObject o) => (Brush?)o.GetValue(LedgeProperty);
+    public static void SetLedge(DependencyObject o, Brush? v) => o.SetValue(LedgeProperty, v);
+
+    /// <summary>Bouton plat (fantôme) : ni rebord ni reflet.</summary>
+    public static readonly DependencyProperty FlatProperty =
+        DependencyProperty.RegisterAttached("Flat", typeof(bool), typeof(Ui), new PropertyMetadata(false));
+    public static bool GetFlat(DependencyObject o) => (bool)o.GetValue(FlatProperty);
+    public static void SetFlat(DependencyObject o, bool v) => o.SetValue(FlatProperty, v);
+
+    /// <summary>Halo de la couleur de l'app autour d'un bouton principal.</summary>
+    public static readonly DependencyProperty GlowProperty =
+        DependencyProperty.RegisterAttached("Glow", typeof(bool), typeof(Ui), new PropertyMetadata(false));
+    public static bool GetGlow(DependencyObject o) => (bool)o.GetValue(GlowProperty);
+    public static void SetGlow(DependencyObject o, bool v) => o.SetValue(GlowProperty, v);
+
     /// <summary>Texte d'un TextBlock en capitales espacées : &lt;TextBlock c:Ui.Caps="Table de mixage" /&gt;.</summary>
     public static readonly DependencyProperty CapsProperty =
         DependencyProperty.RegisterAttached("Caps", typeof(string), typeof(Ui), new PropertyMetadata("", (o, e) =>

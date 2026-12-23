@@ -4,20 +4,20 @@
         xmlns:c="clr-namespace:Se7enAutoclick.Controls"
         xmlns:vm="clr-namespace:Se7enAutoclick.ViewModels"
         xmlns:core="clr-namespace:Se7enAutoclick.Core;assembly=Se7enAutoclick.Core"
-        Title="se7en Autoclick" Width="1180" Height="800" MinWidth="1040" MinHeight="700"
+        Title="se7en Autoclick" Width="1220" Height="820" MinWidth="1060" MinHeight="700"
         WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBrush}"
         FontFamily="{StaticResource FontSans}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal"
         Icon="pack://application:,,,/Assets/app.ico">
 
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="64" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+        <WindowChrome CaptionHeight="72" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
     <Window.Resources>
         <Style x:Key="ScreenHead" TargetType="DockPanel">
-            <Setter Property="Margin" Value="2,4,0,16" />
-            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Margin" Value="2,6,0,18" />
+            <Setter Property="MinHeight" Value="48" />
         </Style>
         <Style TargetType="c:ValueBar">
             <Setter Property="Margin" Value="0,0,0,6" />
@@ -29,29 +29,18 @@
         <Style x:Key="Row" TargetType="DockPanel">
             <Setter Property="Margin" Value="0,0,0,14" />
         </Style>
-        <Style x:Key="KeyCap" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource WellBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="4" />
-            <Setter Property="Padding" Value="8,3" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
-        <Style x:Key="KeyCapText" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="{StaticResource FontMono}" />
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
-        </Style>
         <Style x:Key="Number" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
             <Setter Property="Width" Value="110" />
-            <Setter Property="FontFamily" Value="{StaticResource FontMono}" />
+            <Setter Property="FontFamily" Value="{StaticResource FontHeavy}" />
+            <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
         </Style>
         <Style x:Key="BigReadout" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource FontDisplay}" />
-            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontSize" Value="34" />
+            <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
             <Setter Property="Foreground" Value="{DynamicResource TextStrongBrush}" />
         </Style>
-        <!-- liste des macros -->
+        <!-- liste des macros : tuiles ; la choisie s'entoure de vert -->
         <Style x:Key="MacroList" TargetType="ListBox">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
@@ -59,23 +48,30 @@
             <Setter Property="ItemContainerStyle">
                 <Setter.Value>
                     <Style TargetType="ListBoxItem">
-                        <Setter Property="Margin" Value="0,0,0,6" />
+                        <Setter Property="Margin" Value="0,0,4,8" />
                         <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="ListBoxItem">
-                                    <Border x:Name="b" Style="{StaticResource Raised}" Padding="12,10" TextElement.Foreground="{DynamicResource TextPrimaryBrush}">
-                                        <ContentPresenter />
-                                    </Border>
+                                    <Grid>
+                                        <Border CornerRadius="14" Background="{DynamicResource LedgeBrush}" Margin="0,2,0,-2" />
+                                        <Border x:Name="b" Style="{StaticResource Raised}" Padding="14,11" TextElement.Foreground="{DynamicResource TextPrimaryBrush}">
+                                            <DockPanel>
+                                                <Border x:Name="tick" DockPanel.Dock="Left" Width="4" CornerRadius="2" Background="{DynamicResource AccentBrush}" Margin="0,2,12,2" Opacity="0" />
+                                                <ContentPresenter />
+                                            </DockPanel>
+                                        </Border>
+                                        <Border x:Name="hover" CornerRadius="14" Background="#0DFFFFFF" Opacity="0" IsHitTestVisible="False" />
+                                    </Grid>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="b" Property="Background" Value="{DynamicResource HoverBrush}" />
+                                            <Setter TargetName="hover" Property="Opacity" Value="1" />
                                         </Trigger>
                                         <Trigger Property="IsSelected" Value="True">
-                                            <Setter TargetName="b" Property="Background" Value="{DynamicResource InverseBrush}" />
                                             <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                                            <Setter TargetName="b" Property="Effect" Value="{DynamicResource SelectedGlow}" />
-                                            <Setter TargetName="b" Property="TextElement.Foreground" Value="{DynamicResource TextInverseBrush}" />
+                                            <Setter TargetName="b" Property="Background" Value="{DynamicResource Shell3Brush}" />
+                                            <Setter TargetName="tick" Property="Opacity" Value="1" />
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -85,71 +81,126 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- point lumineux de l'arrière-plan (trame de 22 px) -->
+        <DrawingBrush x:Key="DotGrid" TileMode="Tile" Viewport="0,0,22,22" ViewportUnits="Absolute" Viewbox="0,0,22,22" ViewboxUnits="Absolute" Stretch="None">
+            <DrawingBrush.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="Transparent"><GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,22,22" /></GeometryDrawing.Geometry></GeometryDrawing>
+                    <GeometryDrawing Brush="#12FFFFFF"><GeometryDrawing.Geometry><EllipseGeometry Center="1,1" RadiusX="1" RadiusY="1" /></GeometryDrawing.Geometry></GeometryDrawing>
+                </DrawingGroup>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
     </Window.Resources>
 
     <Grid>
-        <Grid Margin="14,0,14,14">
+        <!-- ===== Arrière-plan : nuit graphite, trame de points, lumière verte qui monte du sol ===== -->
+        <Grid IsHitTestVisible="False">
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#0C0E13" Offset="0" /><GradientStop Color="#07080B" Offset="0.55" /><GradientStop Color="#0A0B0F" Offset="1" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Fill="{StaticResource DotGrid}" />
+            <Rectangle>
+                <Rectangle.Fill>
+                    <RadialGradientBrush Center="0.5,1.02" GradientOrigin="0.5,1.02" RadiusX="0.75" RadiusY="0.62">
+                        <GradientStop Color="#2A3DFF8C" Offset="0" /><GradientStop Color="#0D3DFF8C" Offset="0.55" /><GradientStop Color="#003DFF8C" Offset="1" />
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle VerticalAlignment="Top" Height="140">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#66000000" Offset="0" /><GradientStop Color="#00000000" Offset="1" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Grid>
+
+        <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="64" />
+                <RowDefinition Height="72" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="96" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
 
-            <!-- ===== Barre du haut ===== -->
-            <DockPanel Grid.ColumnSpan="3" Margin="6,0,0,0">
-                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,28,0">
-                    <TextBlock c:Ui.Caps="se7en autoclick" FontFamily="{StaticResource FontDisplay}" FontSize="19" Foreground="{DynamicResource TextStrongBrush}" />
-                    <TextBlock Text="autoclic et macros pour farmer" Style="{StaticResource CaptionText}" Margin="1,4,0,0" />
+            <!-- ===== Barre système ===== -->
+            <DockPanel Margin="28,0,16,0">
+                <!-- marque -->
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,30,0">
+                    <c:Led Round="True" Width="10" Height="10" Tone="{DynamicResource AccentBrush}" Margin="0,0,12,0" />
+                    <TextBlock c:Ui.Caps="se7en" FontFamily="{StaticResource FontDisplay}" FontSize="22" Foreground="{DynamicResource TextStrongBrush}" Margin="0,0,9,0" VerticalAlignment="Center" />
+                    <TextBlock c:Ui.Caps="autoclick" FontFamily="{StaticResource FontDisplay}" FontSize="22" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
                 </StackPanel>
+                <!-- onglets -->
+                <Border DockPanel.Dock="Left" Style="{StaticResource SegBar}" CornerRadius="14" Padding="4" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True"
+                        KeyboardNavigation.DirectionalNavigation="Cycle">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="TabClicker" Style="{StaticResource ConsoleTab}" c:Ui.Icon="&#xE962;" Content="Autoclic" GroupName="Nav" IsChecked="True" Checked="Tab_Checked"
+                                     ToolTip="Autoclic (Ctrl + 1)" />
+                        <RadioButton x:Name="TabMacros" Style="{StaticResource ConsoleTab}" c:Ui.Icon="&#xE7C8;" Content="Macros" GroupName="Nav" Checked="Tab_Checked"
+                                     ToolTip="Enregistrer et rejouer en boucle (Ctrl + 2)" />
+                        <RadioButton x:Name="TabSettings" Style="{StaticResource ConsoleTab}" c:Ui.Icon="&#xE713;" Content="Réglages" GroupName="Nav" Checked="Tab_Checked"
+                                     ToolTip="Raccourcis et options (Ctrl + 3)" />
+                        <StackPanel x:Name="TabKeys" Orientation="Horizontal" Margin="6,0,8,0" VerticalAlignment="Center" ToolTip="Ctrl + Tab : onglet suivant · Ctrl + Maj + Tab : précédent">
+                            <Border Style="{StaticResource KeyCap}" Margin="0,0,4,0"><TextBlock Text="Ctrl" Style="{StaticResource KeyCapText}" /></Border>
+                            <Border Style="{StaticResource KeyCap}"><TextBlock Text="Tab" Style="{StaticResource KeyCapText}" /></Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <!-- état, arrêt, fenêtre -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
                     <Border Margin="0,0,10,0">
                         <Border.Style>
                             <Style TargetType="Border" BasedOn="{StaticResource Badge}">
-                                <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-                                <Setter Property="TextElement.Foreground" Value="{DynamicResource TextSecondaryBrush}" />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding Busy}" Value="True">
-                                        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                                        <Setter Property="Background" Value="#1A3DFF8C" />
+                                        <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftBrush}" />
+                                        <Setter Property="Background" Value="{DynamicResource AccentFaintBrush}" />
                                         <Setter Property="TextElement.Foreground" Value="{DynamicResource AccentBrush}" />
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding IsRecording}" Value="True">
-                                        <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
-                                        <Setter Property="Background" Value="#1AFF3D33" />
+                                        <Setter Property="BorderBrush" Value="#59FF5F57" />
+                                        <Setter Property="Background" Value="#1AFF5F57" />
                                         <Setter Property="TextElement.Foreground" Value="{DynamicResource RedBrush}" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </Border.Style>
-                        <TextBlock Text="{Binding Status}" Style="{StaticResource BadgeText}" FontFamily="{StaticResource FontMono}" />
+                        <StackPanel Orientation="Horizontal">
+                            <c:Led Round="True" Width="7" Height="7" Margin="0,0,9,0">
+                                <c:Led.Style>
+                                    <Style TargetType="c:Led">
+                                        <Setter Property="Tone" Value="{DynamicResource Steel400Brush}" />
+                                        <Setter Property="IsOn" Value="False" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Busy}" Value="True">
+                                                <Setter Property="Tone" Value="{DynamicResource AccentBrush}" />
+                                                <Setter Property="IsOn" Value="True" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsRecording}" Value="True">
+                                                <Setter Property="Tone" Value="{DynamicResource RedBrush}" />
+                                                <Setter Property="IsOn" Value="True" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </c:Led.Style>
+                            </c:Led>
+                            <TextBlock Text="{Binding Status}" Style="{StaticResource BadgeText}" />
+                        </StackPanel>
                     </Border>
-                    <Button Style="{StaticResource SmallSecondaryButton}" c:Ui.Icon="&#xE71A;" Click="StopAll_Click" Margin="0,0,6,0"
+                    <Button Style="{StaticResource SmallSecondaryButton}" c:Ui.Icon="&#xE71A;" Click="StopAll_Click" Margin="0,3,0,0"
                             Content="{Binding StopButtonText}" ToolTip="Tout arrêter (aussi : Échap maintenu 1 seconde)" />
-                    <Border Width="1" Height="22" Background="{DynamicResource BorderBrush}" Margin="8,0,6,0" />
-                    <Button Style="{StaticResource GhostIconButton}" Content="&#xE921;" FontSize="11" Click="Minimize_Click" ToolTip="Réduire" />
-                    <Button Style="{StaticResource GhostIconButton}" Content="&#xE922;" FontSize="11" Click="Maximize_Click" ToolTip="Agrandir" />
-                    <Button Style="{StaticResource GhostIconButton}" Content="&#xE8BB;" FontSize="11" Click="Close_Click" ToolTip="Fermer" />
+                    <Border Width="1" Height="26" Background="{DynamicResource BorderBrush}" Margin="14,0,10,0" />
+                    <Button Style="{StaticResource GhostIconButton}" Content="&#xE921;" FontSize="10" Click="Minimize_Click" ToolTip="Réduire" IsTabStop="False" />
+                    <Button Style="{StaticResource GhostIconButton}" Content="&#xE922;" FontSize="10" Click="Maximize_Click" ToolTip="Agrandir" IsTabStop="False" />
+                    <Button Style="{StaticResource GhostIconButton}" Content="&#xE8BB;" FontSize="10" Click="Close_Click" ToolTip="Fermer" IsTabStop="False" />
                 </StackPanel>
                 <Border />
             </DockPanel>
 
-            <!-- ===== Rail ===== -->
-            <Border Grid.Row="1" Style="{StaticResource Panel}" Padding="0,12">
-                <DockPanel>
-                    <RadioButton x:Name="TabSettings" DockPanel.Dock="Bottom" Style="{StaticResource RailItem}" c:Ui.Icon="&#xE713;" Content="Réglages"
-                                 GroupName="Nav" Checked="Tab_Checked" HorizontalAlignment="Center" ToolTip="Raccourcis et options" />
-                    <StackPanel HorizontalAlignment="Center">
-                        <RadioButton x:Name="TabClicker" Style="{StaticResource RailItem}" c:Ui.Icon="&#xE962;" Content="Autoclic" GroupName="Nav" IsChecked="True" Checked="Tab_Checked" />
-                        <RadioButton x:Name="TabMacros" Style="{StaticResource RailItem}" c:Ui.Icon="&#xE7C8;" Content="Macros" GroupName="Nav" Checked="Tab_Checked" ToolTip="Enregistrer et rejouer en boucle" />
-                    </StackPanel>
-                </DockPanel>
-            </Border>
-
-            <Grid Grid.Row="1" Grid.Column="2">
+            <Grid x:Name="Pages" Grid.Row="1" Margin="28,4,24,20">
 
                 <!-- ========== AUTOCLIC ========== -->
                 <DockPanel x:Name="PageClicker">
@@ -172,10 +223,10 @@
                                             <DataTrigger Binding="{Binding ClickerRunning}" Value="True">
                                                 <Setter Property="c:Ui.Icon" Value="&#xE71A;" />
                                                 <Setter Property="Content" Value="Arrêter" />
-                                                <Setter Property="Background" Value="Transparent" />
-                                                <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
-                                                <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
-                                                <Setter Property="Effect" Value="{x:Null}" />
+                                                <Setter Property="Background" Value="{DynamicResource RedBrush}" />
+                                                <Setter Property="Foreground" Value="White" />
+                                                <Setter Property="c:Ui.Ledge" Value="{DynamicResource DangerLedgeBrush}" />
+                                                <Setter Property="c:Ui.Glow" Value="False" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -184,7 +235,7 @@
                         </StackPanel>
                         <StackPanel VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="AUTOCLIC" Style="{StaticResource TitleText}" Margin="0,0,16,0" />
+                                <TextBlock c:Ui.Caps="Autoclic" Style="{StaticResource TitleText}" Margin="0,0,18,0" />
                                 <Border Style="{StaticResource KeyCap}"><TextBlock Text="{Binding ClickerKey}" Style="{StaticResource KeyCapText}" /></Border>
                             </StackPanel>
                             <TextBlock Style="{StaticResource BodyText}" Margin="0,6,0,0">
@@ -364,8 +415,10 @@
                                             <DataTrigger Binding="{Binding IsRecording}" Value="True">
                                                 <Setter Property="c:Ui.Icon" Value="&#xE71A;" />
                                                 <Setter Property="Content" Value="Arrêter l'enregistrement" />
-                                                <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
-                                                <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
+                                                <Setter Property="Background" Value="{DynamicResource RedBrush}" />
+                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                <Setter Property="Foreground" Value="White" />
+                                                <Setter Property="c:Ui.Ledge" Value="{DynamicResource DangerLedgeBrush}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -380,10 +433,10 @@
                                             <DataTrigger Binding="{Binding IsPlaying}" Value="True">
                                                 <Setter Property="c:Ui.Icon" Value="&#xE71A;" />
                                                 <Setter Property="Content" Value="Arrêter" />
-                                                <Setter Property="Background" Value="Transparent" />
-                                                <Setter Property="BorderBrush" Value="{DynamicResource RedBrush}" />
-                                                <Setter Property="Foreground" Value="{DynamicResource RedBrush}" />
-                                                <Setter Property="Effect" Value="{x:Null}" />
+                                                <Setter Property="Background" Value="{DynamicResource RedBrush}" />
+                                                <Setter Property="Foreground" Value="White" />
+                                                <Setter Property="c:Ui.Ledge" Value="{DynamicResource DangerLedgeBrush}" />
+                                                <Setter Property="c:Ui.Glow" Value="False" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -392,7 +445,7 @@
                         </StackPanel>
                         <StackPanel VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="MACROS" Style="{StaticResource TitleText}" Margin="0,0,16,0" />
+                                <TextBlock c:Ui.Caps="Macros" Style="{StaticResource TitleText}" Margin="0,0,18,0" />
                                 <Border Style="{StaticResource KeyCap}" Margin="0,0,6,0"><TextBlock Style="{StaticResource KeyCapText}"><Run Text="{Binding RecordKey, Mode=OneWay}" /> <Run Text="enregistrer" Foreground="{DynamicResource TextTertiaryBrush}" /></TextBlock></Border>
                                 <Border Style="{StaticResource KeyCap}"><TextBlock Style="{StaticResource KeyCapText}"><Run Text="{Binding PlayKey, Mode=OneWay}" /> <Run Text="lire" Foreground="{DynamicResource TextTertiaryBrush}" /></TextBlock></Border>
                             </StackPanel>
@@ -480,7 +533,7 @@
                                     </StackPanel>
                                     <Border Style="{StaticResource Well}" Padding="6,6">
                                         <ListBox x:Name="StepList" ItemsSource="{Binding Steps}" SelectedIndex="{Binding SelectedStep}" Background="Transparent" BorderThickness="0"
-                                                 Foreground="{DynamicResource TextSecondaryBrush}" FontFamily="{StaticResource FontMono}" FontSize="12"
+                                                 Foreground="{DynamicResource TextSecondaryBrush}" FontFamily="{StaticResource FontCode}" FontSize="12"
                                                  VirtualizingPanel.IsVirtualizing="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                             <ListBox.ItemContainerStyle>
                                                 <Style TargetType="ListBoxItem">
@@ -644,7 +697,7 @@
                     <DockPanel DockPanel.Dock="Top" Style="{StaticResource ScreenHead}">
                         <StackPanel VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="RÉGLAGES" Style="{StaticResource TitleText}" Margin="0,0,16,0" />
+                                <TextBlock c:Ui.Caps="Réglages" Style="{StaticResource TitleText}" Margin="0,0,18,0" />
                                 <TextBlock Text="{Binding Version}" Style="{StaticResource MetaText}" />
                             </StackPanel>
                             <TextBlock Text="Tes raccourcis et le comportement de l'appli." Style="{StaticResource BodyText}" Margin="0,6,0,0" />
@@ -739,13 +792,15 @@
             </Grid>
         </Grid>
 
-        <!-- ===== Toast ===== -->
-        <Border x:Name="Toast" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,30,30" MaxWidth="460"
-                Style="{StaticResource Raised}" Padding="16,12" Opacity="0" IsHitTestVisible="False" Effect="{DynamicResource PopShadow}">
-            <StackPanel Orientation="Horizontal">
-                <Border Width="3" Background="{DynamicResource AccentBrush}" Margin="0,0,12,0" />
+        <!-- ===== Toast : glisse du bas en fondu ===== -->
+        <Grid x:Name="Toast" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,30,30" MaxWidth="480" Opacity="0" IsHitTestVisible="False">
+            <Grid.RenderTransform><TranslateTransform x:Name="ToastShift" /></Grid.RenderTransform>
+            <Border CornerRadius="14" Background="{DynamicResource LedgeBrush}" Margin="0,3,0,-3" />
+            <Border Style="{StaticResource Raised}" Effect="{DynamicResource PopShadow}" />
+            <StackPanel Orientation="Horizontal" Margin="16,13">
+                <c:Led Round="True" Width="8" Height="8" Tone="{DynamicResource AccentBrush}" Margin="0,0,12,0" />
                 <TextBlock x:Name="ToastText" Style="{StaticResource StrongText}" Foreground="{DynamicResource TextStrongBrush}" TextWrapping="Wrap" MaxWidth="420" />
             </StackPanel>
-        </Border>
+        </Grid>
     </Grid>
 </Window>

@@ -4,13 +4,13 @@ using System.Windows.Media;
 
 namespace Se7enAutoclick.Controls;
 
-/// <summary>Pinceaux et polices des contrôles dessinés (design « Centrale » : noir, métal, lignes blanches, LEDs rares).</summary>
+/// <summary>Pinceaux et polices des contrôles dessinés (DA « console » : graphite, vert de l'app, voyants).</summary>
 internal static class Ink
 {
-    public static readonly Brush Bone = Freeze(new SolidColorBrush(Color.FromRgb(0xE6, 0xE7, 0xEB)));
-    public static readonly Brush Bone50 = Freeze(new SolidColorBrush(Color.FromRgb(0xF4, 0xF4, 0xF6)));
-    public static readonly Brush Orange = Freeze(new SolidColorBrush(Color.FromRgb(0xFF, 0x6A, 0x3D)));
-    public static readonly Brush Red = Freeze(new SolidColorBrush(Color.FromRgb(0xFF, 0x3D, 0x33)));
+    public static readonly Brush Bone = Freeze(new SolidColorBrush(Color.FromRgb(0xF3, 0xF4, 0xF7)));
+    public static readonly Brush Bone50 = Freeze(new SolidColorBrush(Colors.White));
+    public static readonly Brush Orange = Freeze(new SolidColorBrush(Color.FromRgb(0xFF, 0xC5, 0x4D)));
+    public static readonly Brush Red = Freeze(new SolidColorBrush(Color.FromRgb(0xFF, 0x5F, 0x57)));
     public static readonly Brush Muted = Freeze(new SolidColorBrush(Color.FromRgb(0x4A, 0x4B, 0x53)));
     public static readonly Brush Off = Freeze(new SolidColorBrush(Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF)));
     public static readonly Brush Faint = Freeze(new SolidColorBrush(Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF)));
@@ -20,8 +20,8 @@ internal static class Ink
     public static readonly Pen SlotEdge = FreezePen(new Pen(new SolidColorBrush(Color.FromArgb(0x0A, 0xFF, 0xFF, 0xFF)), 1));
     public static readonly Pen Black1 = FreezePen(new Pen(Brushes.Black, 1));
 
-    public static readonly Typeface Mono = Face("IBM Plex Mono Medium", FontWeights.Medium);
-    public static readonly Typeface Label = Face("Outfit Medium", FontWeights.Medium);
+    public static readonly Typeface Mono = Face("Manrope ExtraBold", FontWeights.Normal);
+    public static readonly Typeface Label = Face("Manrope ExtraBold", FontWeights.Normal);
 
     private static Typeface Face(string family, FontWeight weight) =>
         new(new FontFamily(new Uri("pack://application:,,,/"), "./Assets/Fonts/#" + family), FontStyles.Normal, weight, FontStretches.Normal);
@@ -107,13 +107,13 @@ public sealed class ValueBar : FrameworkElement
     /// <summary>Pas d'aimantation (0 = libre).</summary>
     public static readonly DependencyProperty TickProperty = Ink.Dp<ValueBar, double>(nameof(Tick), 0, render: false);
 
-    private const double TrackY = 37, TrackH = 10, ThumbR = 10, Pad = ThumbR + 1;
+    private const double TrackY = 37, TrackH = 8, ThumbR = 9, Pad = ThumbR + 4;
 
-    private static readonly Brush TrackBrush = Ink.Freeze(new SolidColorBrush(Color.FromRgb(0x0B, 0x0B, 0x0E)));
-    private static readonly Pen TrackEdge = Ink.FreezePen(new Pen(new SolidColorBrush(Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF)), 1));
+    private static readonly Brush TrackBrush = Ink.Freeze(new SolidColorBrush(Color.FromRgb(0x0E, 0x10, 0x15)));
+    private static readonly Pen TrackEdge = Ink.FreezePen(new Pen(new SolidColorBrush(Color.FromArgb(0x21, 0xFF, 0xFF, 0xFF)), 1));
     private static readonly Pen OriginPen = Ink.FreezePen(new Pen(new SolidColorBrush(Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF)), 1.5));
-    private static readonly Pen ThumbRing = Ink.FreezePen(new Pen(Brushes.Black, 2));
-    private static readonly Brush HoverWash = Ink.Freeze(new SolidColorBrush(Color.FromArgb(0x0D, 0xFF, 0xFF, 0xFF)));
+    private static readonly Pen ThumbRing = Ink.FreezePen(new Pen(new SolidColorBrush(Color.FromRgb(0x0A, 0x0B, 0x0E)), 2));
+    private static readonly Brush HoverWash = Ink.Freeze(new SolidColorBrush(Color.FromArgb(0x0A, 0xFF, 0xFF, 0xFF)));
 
     private bool _fine;
     private double _fineStartX, _fineStartF;
@@ -205,7 +205,10 @@ public sealed class ValueBar : FrameworkElement
         double w = ActualWidth;
         if (w <= 0) return;
         bool hot = IsMouseOver || IsMouseCaptured || IsKeyboardFocused;
-        dc.DrawRoundedRectangle(hot ? HoverWash : Brushes.Transparent, null, new Rect(0, 0, w, ActualHeight), 6, 6);
+        dc.DrawRoundedRectangle(hot ? HoverWash : Brushes.Transparent, null, new Rect(0, 0, w, ActualHeight), 12, 12);
+        // focus clavier façon console : liseré de la couleur de l'app
+        if (IsKeyboardFocused && ConsoleNav.GetKeyNav(this))
+            dc.DrawRoundedRectangle(null, new Pen(Tone, 2), new Rect(1, 1, w - 2, ActualHeight - 2), 12, 12);
 
         // Nom à gauche, valeur à droite
         double dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
@@ -213,15 +216,15 @@ public sealed class ValueBar : FrameworkElement
         string text;
         try { text = string.Format(culture, Format, Value); }
         catch (FormatException) { text = Value.ToString("0.##", culture); }
-        var readout = new FormattedText(text, culture, FlowDirection.LeftToRight, Ink.Mono, 14,
+        var readout = new FormattedText(text, culture, FlowDirection.LeftToRight, Ink.Mono, 13.5,
             Ink.Theme(this, "TextStrongBrush", Ink.Bone50), dpi);
         dc.DrawText(readout, new Point(w - Pad + 2 - readout.Width, 4));
         if (!string.IsNullOrEmpty(Label))
         {
-            var label = new FormattedText(Caps.Space(Label), culture, FlowDirection.LeftToRight, Ink.Label, 12.5,
+            var label = new FormattedText(Caps.Space(Label), culture, FlowDirection.LeftToRight, Ink.Label, 10.5,
                 Ink.Theme(this, hot ? "TextPrimaryBrush" : "TextSecondaryBrush", Ink.Secondary), dpi)
             { MaxTextWidth = Math.Max(10, w - Pad * 2 - readout.Width - 8), Trimming = TextTrimming.CharacterEllipsis, MaxLineCount = 1 };
-            dc.DrawText(label, new Point(Pad - 2, 6));
+            dc.DrawText(label, new Point(Pad - 2, 8));
         }
 
         // Piste, remplissage depuis le neutre, repère du neutre, curseur rond
@@ -236,8 +239,9 @@ public sealed class ValueBar : FrameworkElement
             dc.DrawLine(OriginPen, new Point(Pad + o * tw, top - 3), new Point(Pad + o * tw, top + TrackH + 3));
 
         double tx = Pad + f * tw;
-        if (hot) dc.DrawEllipse(Ink.Alpha(Tone, 0.25), null, new Point(tx, TrackY), ThumbR + 4, ThumbR + 4);
+        if (hot) dc.DrawEllipse(Ink.Alpha(Tone, 0.22), null, new Point(tx, TrackY), ThumbR + 5, ThumbR + 5);
         dc.DrawEllipse(Ink.Bone50, ThumbRing, new Point(tx, TrackY), ThumbR, ThumbR);
+        dc.DrawEllipse(Tone, null, new Point(tx, TrackY), 3, 3);
     }
 }
 

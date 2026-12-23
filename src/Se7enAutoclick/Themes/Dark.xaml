@@ -1,89 +1,99 @@
 <!--
-  Palette du design « Centrale » : matériel audio haut de gamme rencontré dans un HUD.
-  Quasi monochrome : rampe ink (châssis noir), steel (plateaux gris métal), bone (texte, lignes, sélection).
-  se7en Autoclick : l'accent est un vert néon (sélection, bouton principal, réglages) ; le reste ne change pas.
+  Jetons de la DA « console » commune aux apps Seventh OS (référence : l'interface de Seventh OS 1.2.0).
+  Nuit graphite, coques #15171D / #1C1F27 / #252934, texte #F3F4F7 (74 % / 46 %), voyants vert / orange / rouge.
+  se7en Autoclick : « acc » = #3DFF8C (vert néon), l’encre « acc-ink » = #0B0C10 (texte lisible dessus).
+  Les clés des anciennes palettes sont gardées (Ink…, Bone…, Steel…) et pointent sur les nouvelles teintes.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Ink — châssis noir -->
-    <SolidColorBrush x:Key="Ink0Brush" Color="#000000" />
-    <SolidColorBrush x:Key="Ink50Brush" Color="#08080A" />
-    <SolidColorBrush x:Key="Ink100Brush" Color="#0F0F12" />
-    <SolidColorBrush x:Key="Ink150Brush" Color="#151519" />
-    <SolidColorBrush x:Key="Ink200Brush" Color="#1C1C21" />
-    <SolidColorBrush x:Key="Ink300Brush" Color="#26262C" />
-    <SolidColorBrush x:Key="Ink400Brush" Color="#34343B" />
-    <SolidColorBrush x:Key="Ink500Brush" Color="#4A4B53" />
-    <!-- Steel — plateau gris métal -->
-    <SolidColorBrush x:Key="Steel400Brush" Color="#8A8D98" />
-    <SolidColorBrush x:Key="Steel300Brush" Color="#A9ABB4" />
-    <SolidColorBrush x:Key="Steel200Brush" Color="#C7C9D0" />
-    <!-- Bone — lignes et texte clair -->
-    <SolidColorBrush x:Key="BoneBrush" Color="#E6E7EB" />
-    <SolidColorBrush x:Key="Bone50Brush" Color="#F4F4F6" />
-
-    <!-- Signal — LEDs, avec parcimonie -->
-    <Color x:Key="OrangeColor">#FF6A3D</Color>
-    <Color x:Key="RedColor">#FF3D33</Color>
-    <SolidColorBrush x:Key="OrangeBrush" Color="#FF6A3D" />
-    <SolidColorBrush x:Key="RedBrush" Color="#FF3D33" />
-    <SolidColorBrush x:Key="AmberBrush" Color="#FFA31A" />
-    <SolidColorBrush x:Key="VioletBrush" Color="#9A5CFF" />
-    <SolidColorBrush x:Key="CyanBrush" Color="#1FD6DD" />
-    <SolidColorBrush x:Key="GreenBrush" Color="#3EE08F" />
-
-    <!-- Surfaces -->
-    <SolidColorBrush x:Key="WindowBrush" Color="#000000" />
-    <SolidColorBrush x:Key="PanelBrush" Color="#0F0F12" />
-    <SolidColorBrush x:Key="RaisedBrush" Color="#1C1C21" />
-    <SolidColorBrush x:Key="WellBrush" Color="#08080A" />
-    <SolidColorBrush x:Key="HoverBrush" Color="#26262C" />
-    <SolidColorBrush x:Key="TrayBrush" Color="#8A8D98" />
-    <SolidColorBrush x:Key="InverseBrush" Color="#3DFF8C" />
-    <SolidColorBrush x:Key="AccentBrush" Color="#3DFF8C" />
+    <!-- Accent de l'app -->
     <Color x:Key="AccentColor">#3DFF8C</Color>
-    <SolidColorBrush x:Key="MenuBrush" Color="#1C1C21" />
-    <SolidColorBrush x:Key="ScrimBrush" Color="#9E000000" />
+    <Color x:Key="AccentInkColor">#0B0C10</Color>
+    <SolidColorBrush x:Key="AccentBrush" Color="#3DFF8C" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#383DFF8C" />
+    <SolidColorBrush x:Key="AccentFaintBrush" Color="#163DFF8C" />
+    <SolidColorBrush x:Key="AccentLedgeBrush" Color="#1B733F" />
+    <SolidColorBrush x:Key="InverseBrush" Color="#3DFF8C" />
+    <SolidColorBrush x:Key="TextInverseBrush" Color="#0B0C10" />
 
-    <!-- Bordures et lignes -->
-    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#0FFFFFFF" />
-    <SolidColorBrush x:Key="BorderBrush" Color="#1FFFFFFF" />
-    <SolidColorBrush x:Key="BorderStrongBrush" Color="#47FFFFFF" />
-    <SolidColorBrush x:Key="HudLineBrush" Color="#D1FFFFFF" />
+    <!-- Coques -->
+    <Color x:Key="BgColor">#07080B</Color>
+    <SolidColorBrush x:Key="WindowBrush" Color="#07080B" />
+    <SolidColorBrush x:Key="ShellBrush" Color="#15171D" />
+    <SolidColorBrush x:Key="Shell2Brush" Color="#1C1F27" />
+    <SolidColorBrush x:Key="Shell3Brush" Color="#252934" />
+    <LinearGradientBrush x:Key="PanelBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#EB181A21" Offset="0" /><GradientStop Color="#E6121419" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="RaisedBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#252934" Offset="0" /><GradientStop Color="#1C1F27" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="WellBrush" Color="#0E1015" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#2B303C" />
+    <SolidColorBrush x:Key="MenuBrush" Color="#1C1F27" />
+    <SolidColorBrush x:Key="ScrimBrush" Color="#9E000000" />
+    <SolidColorBrush x:Key="LedgeBrush" Color="#0A0B0E" />
+    <SolidColorBrush x:Key="TabsBrush" Color="#08FFFFFF" />
+
+    <!-- Lignes -->
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#21FFFFFF" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#40FFFFFF" />
+    <SolidColorBrush x:Key="HudLineBrush" Color="#66FFFFFF" />
     <SolidColorBrush x:Key="GridLineBrush" Color="#12FFFFFF" />
-    <SolidColorBrush x:Key="DividerBrush" Color="#0FFFFFFF" />
-    <!-- Reflet interne 1 px en haut des modules -->
-    <SolidColorBrush x:Key="PanelSheenBrush" Color="#0AFFFFFF" />
-    <SolidColorBrush x:Key="TraySheenBrush" Color="#40FFFFFF" />
+    <SolidColorBrush x:Key="DividerBrush" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="PanelSheenBrush" Color="#0DFFFFFF" />
+    <SolidColorBrush x:Key="TraySheenBrush" Color="#14FFFFFF" />
 
     <!-- Texte -->
     <SolidColorBrush x:Key="TextStrongBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E6E7EB" />
-    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A9ABB4" />
-    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#8A8D98" />
-    <SolidColorBrush x:Key="TextDisabledBrush" Color="#4A4B53" />
-    <SolidColorBrush x:Key="TextInverseBrush" Color="#000000" />
-    <SolidColorBrush x:Key="TextOnTrayBrush" Color="#000000" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F3F4F7" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#BDECEEF5" />
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#75E2E6F0" />
+    <SolidColorBrush x:Key="TextDisabledBrush" Color="#45E2E6F0" />
+    <SolidColorBrush x:Key="TextOnTrayBrush" Color="#0B0C10" />
 
-    <!-- Vu-mètres et pistes -->
+    <!-- Voyants -->
+    <Color x:Key="OkColor">#4BE38F</Color>
+    <Color x:Key="WarnColor">#FFC54D</Color>
+    <Color x:Key="DangerColor">#FF5F57</Color>
+    <SolidColorBrush x:Key="GreenBrush" Color="#4BE38F" />
+    <SolidColorBrush x:Key="OrangeBrush" Color="#FFC54D" />
+    <SolidColorBrush x:Key="AmberBrush" Color="#FFC54D" />
+    <SolidColorBrush x:Key="RedBrush" Color="#FF5F57" />
+    <SolidColorBrush x:Key="DangerLedgeBrush" Color="#7A221E" />
+    <SolidColorBrush x:Key="CyanBrush" Color="#1FD6DD" />
+    <SolidColorBrush x:Key="VioletBrush" Color="#9A5CFF" />
+    <Color x:Key="OrangeColor">#FFC54D</Color>
+    <Color x:Key="RedColor">#FF5F57</Color>
+
+    <!-- Anciennes rampes (compatibilité) -->
+    <SolidColorBrush x:Key="Ink0Brush" Color="#07080B" />
+    <SolidColorBrush x:Key="Ink50Brush" Color="#0A0B0F" />
+    <SolidColorBrush x:Key="Ink100Brush" Color="#15171D" />
+    <SolidColorBrush x:Key="Ink150Brush" Color="#181A21" />
+    <SolidColorBrush x:Key="Ink200Brush" Color="#1C1F27" />
+    <SolidColorBrush x:Key="Ink300Brush" Color="#252934" />
+    <SolidColorBrush x:Key="Ink400Brush" Color="#353A47" />
+    <SolidColorBrush x:Key="Ink500Brush" Color="#4A5060" />
+    <SolidColorBrush x:Key="Steel400Brush" Color="#8A8F9C" />
+    <SolidColorBrush x:Key="Steel300Brush" Color="#A9ADB8" />
+    <SolidColorBrush x:Key="Steel200Brush" Color="#C7CAD2" />
+    <SolidColorBrush x:Key="BoneBrush" Color="#F3F4F7" />
+    <SolidColorBrush x:Key="Bone50Brush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TrayBrush" Color="#1C1F27" />
     <SolidColorBrush x:Key="MeterOffBrush" Color="#14FFFFFF" />
-    <SolidColorBrush x:Key="MeterOnBrush" Color="#E6E7EB" />
+    <SolidColorBrush x:Key="MeterOnBrush" Color="#3DFF8C" />
     <SolidColorBrush x:Key="WellStrongBrush" Color="#1AFFFFFF" />
 
-    <!-- Catégories de sources : petites LEDs carrées (jamais d'aplat coloré) -->
-    <SolidColorBrush x:Key="ToneViolet" Color="#9A5CFF" />
-    <SolidColorBrush x:Key="ToneMint" Color="#3EE08F" />
-    <SolidColorBrush x:Key="ToneRose" Color="#FF6A3D" />
-    <SolidColorBrush x:Key="TonePeach" Color="#FFA31A" />
-    <SolidColorBrush x:Key="ToneSky" Color="#1FD6DD" />
-    <SolidColorBrush x:Key="ToneNeutral" Color="#C7C9D0" />
-
-    <!-- Ombres : biseaux plutôt qu'élévation ; halos pour les états allumés -->
-    <DropShadowEffect x:Key="RaisedShadow" Color="Black" BlurRadius="6" ShadowDepth="2" Direction="270" Opacity="0.6" />
-    <DropShadowEffect x:Key="PopShadow" Color="Black" BlurRadius="32" ShadowDepth="12" Direction="270" Opacity="0.7" />
+    <!-- Ombres et halos (jamais animés) -->
+    <DropShadowEffect x:Key="RaisedShadow" Color="Black" BlurRadius="8" ShadowDepth="2" Direction="270" Opacity="0.45" />
+    <DropShadowEffect x:Key="PopShadow" Color="Black" BlurRadius="40" ShadowDepth="14" Direction="270" Opacity="0.65" />
     <DropShadowEffect x:Key="WindowShadow" Color="Black" BlurRadius="60" ShadowDepth="20" Direction="270" Opacity="0.55" />
-    <DropShadowEffect x:Key="SelectedGlow" Color="#3DFF8C" BlurRadius="16" ShadowDepth="0" Opacity="0.45" />
-    <DropShadowEffect x:Key="LiveGlow" Color="#FF6A3D" BlurRadius="10" ShadowDepth="0" Opacity="0.85" />
-    <DropShadowEffect x:Key="DangerGlow" Color="#FF3D33" BlurRadius="12" ShadowDepth="0" Opacity="0.8" />
+    <DropShadowEffect x:Key="SelectedGlow" Color="#3DFF8C" BlurRadius="24" ShadowDepth="0" Opacity="0.38" />
+    <DropShadowEffect x:Key="FocusGlow" Color="#3DFF8C" BlurRadius="18" ShadowDepth="0" Opacity="0.55" />
+    <DropShadowEffect x:Key="LedGlow" Color="#3DFF8C" BlurRadius="12" ShadowDepth="0" Opacity="0.9" />
+    <DropShadowEffect x:Key="LiveGlow" Color="#FFC54D" BlurRadius="10" ShadowDepth="0" Opacity="0.85" />
+    <DropShadowEffect x:Key="DangerGlow" Color="#FF5F57" BlurRadius="14" ShadowDepth="0" Opacity="0.7" />
 </ResourceDictionary>
